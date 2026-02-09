@@ -1,0 +1,44 @@
+{
+  "bookings": {
+    "query": "query GetBookings {\n  bookings {\n    id\n    userId\n    fecha\n    fechaFormateada\n    servicio\n    estado\n    canceladaEn\n    createdAt\n    updatedAt\n  }\n}",
+    "headers": {
+      "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+    }
+  },
+  "upcomingBookings": {
+    "query": "query GetUpcomingBookings {\n  upcomingBookings(limit: 5) {\n    id\n    fecha\n    fechaFormateada\n    servicio\n    estado\n  }\n}",
+    "headers": {
+      "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+    }
+  },
+  "createBooking": {
+    "query": "mutation CreateBooking($input: CreateBookingInput!) {\n  createBooking(input: $input) {\n    id\n    userId\n    fecha\n    fechaFormateada\n    servicio\n    estado\n  }\n}",
+    "variables": {
+      "input": {
+        "fecha": "2026-03-15T10:00:00",
+        "servicio": "Hotel Paradise - Suite Deluxe"
+      }
+    },
+    "headers": {
+      "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+    }
+  },
+  "cancelBooking": {
+    "query": "mutation CancelBooking($id: ID!) {\n  cancelBooking(id: $id) {\n    id\n    estado\n    canceladaEn\n    fechaFormateada\n    servicio\n  }\n}",
+    "variables": {
+      "id": "BOOKING_ID_HERE"
+    },
+    "headers": {
+      "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+    }
+  },
+  "deleteBooking": {
+    "query": "mutation DeleteBooking($id: ID!) {\n  deleteBooking(id: $id)\n}",
+    "variables": {
+      "id": "BOOKING_ID_HERE"
+    },
+    "headers": {
+      "Authorization": "Bearer YOUR_JWT_TOKEN_HERE"
+    }
+  }
+}
